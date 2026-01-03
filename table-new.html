@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tables</title>
+
+    <style>
+        body{
+            background-color: black;
+            color: white;
+        }
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            margin-left: 80px;
+        }
+
+        .card {
+            border: 1px solid orangered;
+            padding: 10px;
+            margin: 10px;
+            width: 150px;
+            border-radius: 20px;
+            text-align: center;
+        }
+        #num{
+            padding: 4px;
+            border-radius: 8px;
+            border: none;
+        }
+        .btn{
+            background-color: orangered;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 16px;
+            margin-left: 613px;
+            margin-bottom: 30px;
+        }
+        h2{
+            text-align: center;
+            margin-top: 20px;
+        }
+        h2 span{
+            color: orangered;
+        }
+        .label{
+            margin-left: 540px;
+            margin-top: 20px;
+        }
+        #num1{
+            margin-left: 630px; 
+            margin-top: 20px;
+            background-color: white;
+            border: 2px solid orangered;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Tables <span>Generator</span></h2>
+
+    <!-- Number input -->
+    <label class="label">Enter a number between (1 - any) for Table:</label>
+    <br>
+    <input type="number" id="num1" min="1" max="20">
+    <br><br>
+
+    <!-- Button -->
+    <button onclick="showTables()" class="btn">Print Tables</button>
+
+    <br>
+
+    <!-- Cards container -->
+    <div id="tables" class="container"></div>
+
+    <script>
+        function showTables() {
+            var n = document.getElementById("num1").value;
+
+            var output = "";
+
+            for (var i = 1; i <= n; i++) {
+                output += "<div class='card'>";
+                output += "<strong>Table of " + i + "</strong><br>";
+
+                for (var j = 1; j <= 10; j++) {
+                    output += i + " x " + j + " = " + (i * j) + "<br>";
+                }
+
+                output += "</div>";
+            }
+
+            document.getElementById("tables").innerHTML = output;
+        }
+    </script>
+
+</body>
+</html>
